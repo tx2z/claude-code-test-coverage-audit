@@ -54,6 +54,27 @@ your-project/
 echo "test-audit-reports/" >> .gitignore
 ```
 
+## Optional: Optimize for Your Tech Stack
+
+After installation, you can optimize the test auditor for your specific codebase. This improves audit accuracy by focusing on your testing frameworks and conventions.
+
+Run this prompt in Claude Code:
+
+```
+I just installed the test-coverage-audit command in .claude/. Please:
+
+1. Analyze my codebase to detect my testing stack (test framework, assertion library, mocking tools, E2E framework)
+2. Read the command files in .claude/commands/test-coverage-audit.md and .claude/testing/agents/
+3. Optimize each audit agent by:
+   - Removing patterns for test frameworks I don't use
+   - Adding quality checks specific to my test framework (Jest matchers, pytest fixtures, etc.)
+   - Configuring flaky test detection based on my async patterns
+   - Adjusting performance thresholds based on my test runner
+4. Keep the agent structure, audit categories, and output format unchanged
+
+Show me what you'll change before applying.
+```
+
 ## Usage
 
 In Claude Code, run the test audit command:
