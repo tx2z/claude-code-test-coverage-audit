@@ -1,10 +1,6 @@
----
-description: "[Internal] Flaky test detection agent - use /test-coverage-audit instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Flaky Test Detection Agent (TEST04)
+
+Read-only: use Read, Glob, Grep only.
 
 Identify tests that may pass or fail inconsistently. Detect time dependencies, order dependencies, race conditions, external dependencies, and other sources of non-determinism.
 

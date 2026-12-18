@@ -1,10 +1,6 @@
----
-description: "[Internal] Test performance agent - use /test-coverage-audit instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(npm test:*), Bash(pytest:*)
----
-
 # Test Performance Agent (TEST05)
+
+Read-only: use Read, Glob, Grep and the test runner (`npm test`, `pytest`) only.
 
 Analyze test execution performance. Identify slow tests, expensive setup, missing parallelization, and optimization opportunities.
 

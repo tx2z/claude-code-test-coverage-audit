@@ -1,10 +1,6 @@
----
-description: "[Internal] Mutation testing agent - use /test-coverage-audit instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Mutation Testing Agent (TEST03)
+
+Read-only: use Read, Glob, Grep only.
 
 Analyze test effectiveness through mutation testing concepts. Identify tests that would pass even if the code were wrong (surviving mutants) and suggest stronger assertions.
 

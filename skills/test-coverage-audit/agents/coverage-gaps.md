@@ -1,10 +1,6 @@
----
-description: "[Internal] Coverage gaps agent - use /test-coverage-audit instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Bash(npm test:*), Bash(pytest:*)
----
-
 # Coverage Gaps Agent (TEST01)
+
+Read-only: use Read, Glob, Grep and the test runner (`npm test`, `pytest`) only.
 
 Identify untested code beyond simple line coverage metrics. Focus on semantic coverage: functions, branches, error paths, edge cases, and critical business logic.
 

@@ -1,10 +1,6 @@
----
-description: "[Internal] Test quality agent - use /test-coverage-audit instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Test Quality Agent (TEST02)
+
+Read-only: use Read, Glob, Grep only.
 
 Analyze test code quality, patterns, and maintainability. Evaluate how well tests are written, not just what they cover.
 

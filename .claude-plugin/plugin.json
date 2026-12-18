@@ -1,0 +1,9 @@
+{
+  "name": "test-coverage-audit",
+  "version": "2.0.0",
+  "description": "Audits test quality beyond line coverage with specialized agents: gaps, quality, mutation, flaky tests, performance and organization.",
+  "author": { "name": "Jesús Pérez Paz" },
+  "license": "MIT",
+  "homepage": "https://github.com/tx2z/claude-code-test-coverage-audit",
+  "repository": "https://github.com/tx2z/claude-code-test-coverage-audit"
+}
