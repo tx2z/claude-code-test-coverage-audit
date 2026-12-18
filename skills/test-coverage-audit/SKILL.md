@@ -1,7 +1,9 @@
 ---
-description: Run comprehensive test quality audit beyond line coverage with specialized agents (project)
-allowed-tools: Bash(ls:*), Bash(cat:*), Bash(find:*), Bash(npm test:*), Bash(npm run test:*), Bash(npx jest:*), Bash(npx vitest:*), Bash(pytest:*), Bash(python -m pytest:*), Bash(go test:*), Bash(cargo test:*), Bash(dotnet test:*), Bash(phpunit:*), Read, Glob, Grep, Edit, Write, Task, AskUserQuestion, WebSearch
-argument-hint: [mode: full|gaps|quality|unit|integration|e2e|mutation|flaky|performance]
+name: test-coverage-audit
+description: Audit test quality beyond line coverage with specialized agents and write a report
+argument-hint: "[mode: full|gaps|quality|unit|integration|e2e|mutation|flaky|performance]"
+allowed-tools: Read Glob Grep Edit Write Agent AskUserQuestion WebSearch Bash(ls *) Bash(cat *) Bash(find *) Bash(npm test *) Bash(npm run test *) Bash(npx jest *) Bash(npx vitest *) Bash(pytest *) Bash(python -m pytest *) Bash(go test *) Bash(cargo test *) Bash(dotnet test *) Bash(phpunit *)
+disable-model-invocation: true
 ---
 
 # Test Coverage Audit
@@ -153,43 +155,43 @@ Extract key metrics:
 
 ## Step 3: Run Audit Agents
 
-Based on mode, spawn Task agents for each audit domain.
+Based on mode, spawn an `Agent` for each audit domain. Tell each spawned agent to read its prompt file at the path given below and follow it.
 
 ### Full Audit Agents (run sequentially)
 
 #### Agent 1: Coverage Gaps (TEST01)
 - Purpose: Identify untested code beyond simple line coverage
-- Read: `.claude/testing/agents/coverage-gaps.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/coverage-gaps.md`
 - Focus: Functions, branches, error paths, edge cases, integrations
 - Output: List of critical untested code with suggested test cases
 
 #### Agent 2: Test Quality (TEST02)
 - Purpose: Evaluate test code quality and patterns
-- Read: `.claude/testing/agents/test-quality.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/test-quality.md`
 - Focus: Naming, AAA pattern, isolation, assertions, readability
 - Output: Quality score and improvement recommendations
 
 #### Agent 3: Mutation Testing Analysis (TEST03)
 - Purpose: Identify weak tests through mutation analysis
-- Read: `.claude/testing/agents/mutation-testing.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/mutation-testing.md`
 - Focus: Surviving mutants, weak assertions, boundary tests
 - Output: Tests needing stronger assertions
 
 #### Agent 4: Flaky Test Detection (TEST04)
 - Purpose: Identify unreliable tests
-- Read: `.claude/testing/agents/flaky-tests.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/flaky-tests.md`
 - Focus: Time, order, async, external dependencies
 - Output: Flaky test candidates with fixes
 
 #### Agent 5: Test Performance (TEST05)
 - Purpose: Identify slow tests and optimization opportunities
-- Read: `.claude/testing/agents/test-performance.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/test-performance.md`
 - Focus: Slow tests, setup overhead, parallelization
 - Output: Performance issues and optimization suggestions
 
 #### Agent 6: Test Organization (TEST06)
 - Purpose: Evaluate test structure and maintainability
-- Read: `.claude/testing/agents/test-organization.md`
+- Read: `${CLAUDE_SKILL_DIR}/agents/test-organization.md`
 - Focus: File structure, naming, categorization, utilities
 - Output: Organization improvements
 
@@ -264,7 +266,7 @@ Score based on weighted findings:
 
 Create report at: `test-audit-reports/YYYY-MM-DD-HHmm-audit.md`
 
-Use the template from `.claude/testing/templates/test-audit-report.md`
+Use the template from `${CLAUDE_SKILL_DIR}/templates/test-audit-report.md`
 
 Report structure:
 1. **Executive Summary** - Quality score, coverage metrics, risk assessment
@@ -387,7 +389,7 @@ If user confirms:
 
 ## Customization Points
 
-To adapt for other projects, modify:
+To adapt it, install it with the manual copy (a plugin install is overwritten on update) and modify:
 
 1. **Framework detection** (Step 1) - Add patterns for your test frameworks
 2. **Coverage commands** (Step 2) - Customize coverage tool invocations

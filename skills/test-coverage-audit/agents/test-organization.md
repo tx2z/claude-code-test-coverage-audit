@@ -1,10 +1,6 @@
----
-description: "[Internal] Test organization agent - use /test-coverage-audit instead"
-disable-model-invocation: true
-allowed-tools: Read, Glob, Grep
----
-
 # Test Organization Agent (TEST06)
+
+Read-only: use Read, Glob, Grep only.
 
 Analyze test structure, naming conventions, categorization, documentation, and overall maintainability of the test suite.
 

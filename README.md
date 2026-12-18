@@ -1,6 +1,6 @@
 # Claude Code Test Coverage Audit
 
-A comprehensive test quality auditing command for [Claude Code](https://claude.ai/claude-code) that goes beyond line coverage to analyze test effectiveness, quality, and maintainability using specialized AI agents.
+A comprehensive test quality auditing plugin for [Claude Code](https://claude.ai/claude-code) that goes beyond line coverage to analyze test effectiveness, quality, and maintainability using specialized AI agents.
 
 ## Features
 
@@ -18,64 +18,34 @@ A comprehensive test quality auditing command for [Claude Code](https://claude.a
 
 ## Installation
 
-1. Clone or download this repository
-2. Copy the folders to your project's `.claude/` directory:
+### A. As a plugin
 
-```bash
-# From your project root
-cp -r path/to/claude-code-test-coverage-audit/commands .claude/
-cp -r path/to/claude-code-test-coverage-audit/testing .claude/
+```
+/plugin marketplace add tx2z/claude-code-test-coverage-audit
+/plugin install test-coverage-audit@claude-code-test-coverage-audit
 ```
 
-Your project structure should look like:
+The skill is invoked as `/test-coverage-audit:test-coverage-audit`. It is also in my `tx2z/claude-code-commands` marketplace as `test-coverage-audit@claude-code-commands`.
+
+### B. Manual copy
+
 ```
-your-project/
-├── .claude/
-│   ├── commands/
-│   │   └── test-coverage-audit.md
-│   └── testing/
-│       ├── agents/
-│       │   ├── coverage-gaps.md
-│       │   ├── test-quality.md
-│       │   ├── mutation-testing.md
-│       │   ├── flaky-tests.md
-│       │   ├── test-performance.md
-│       │   └── test-organization.md
-│       └── templates/
-│           └── test-audit-report.md
-├── src/
-├── tests/
-└── ...
+git clone https://github.com/tx2z/claude-code-test-coverage-audit
+mkdir -p /path/to/project/.claude/skills
+cp -R claude-code-test-coverage-audit/skills/test-coverage-audit /path/to/project/.claude/skills/
 ```
 
-3. (Optional) Add `test-audit-reports/` to your `.gitignore`:
+The skill is then invoked as `/test-coverage-audit`.
+
+Optionally add `test-audit-reports/` to your `.gitignore`:
 
 ```bash
 echo "test-audit-reports/" >> .gitignore
 ```
 
-## Optional: Optimize for Your Tech Stack
-
-After installation, you can optimize the test auditor for your specific codebase. This improves audit accuracy by focusing on your testing frameworks and conventions.
-
-Run this prompt in Claude Code:
-
-```
-I just installed the test-coverage-audit command in .claude/. Please:
-
-1. Analyze my codebase to detect my testing stack (test framework, assertion library, mocking tools, E2E framework)
-2. Read the command files in .claude/commands/test-coverage-audit.md and .claude/testing/agents/
-3. Optimize each audit agent by:
-   - Removing patterns for test frameworks I don't use
-   - Adding quality checks specific to my test framework (Jest matchers, pytest fixtures, etc.)
-   - Configuring flaky test detection based on my async patterns
-   - Adjusting performance thresholds based on my test runner
-4. Keep the agent structure, audit categories, and output format unchanged
-
-Show me what you'll change before applying.
-```
-
 ## Usage
+
+Installed as a plugin, the command is `/test-coverage-audit:test-coverage-audit`; with the manual copy it is `/test-coverage-audit`. The examples below use the short form.
 
 In Claude Code, run the test audit command:
 
@@ -227,12 +197,12 @@ Reports are saved to `test-audit-reports/YYYY-MM-DD-HHmm-audit.md` with:
 
 ## Customization
 
-To adapt for your specific needs:
+To customise, use the manual copy and edit `.claude/skills/test-coverage-audit/...` in your project (a plugin install is overwritten on update).
 
-1. **Framework detection** - Modify Step 1 in `test-coverage-audit.md`
+1. **Framework detection** - Modify Step 1 in `skills/test-coverage-audit/SKILL.md`
 2. **Quality thresholds** - Adjust scoring in agent files
-3. **Report format** - Modify `testing/templates/test-audit-report.md`
-4. **Agent behavior** - Edit individual agents in `testing/agents/`
+3. **Report format** - Modify `skills/test-coverage-audit/templates/test-audit-report.md`
+4. **Agent behavior** - Edit individual agents in `skills/test-coverage-audit/agents/`
 
 ## Contributing
 

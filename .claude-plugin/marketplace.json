@@ -1,0 +1,14 @@
+{
+  "name": "claude-code-test-coverage-audit",
+  "description": "Audits test quality beyond line coverage with specialized agents and writes a report.",
+  "owner": {
+    "name": "Jesús Pérez Paz"
+  },
+  "plugins": [
+    {
+      "name": "test-coverage-audit",
+      "source": "./",
+      "description": "Audits test quality beyond line coverage with specialized agents and writes a report."
+    }
+  ]
+}
